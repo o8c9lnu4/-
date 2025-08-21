@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="stage" aria-label="Animated Heart">
+        <div class="heart-wrap">
+            <svg class="heart" viewBox="0 0 100 100" aria-hidden="true">
+                <defs>
+                    <clipPath id="clip-heart" clipPathUnits="userSpaceOnUse">
+                        <path d="M50 84 L18 52 C6 40 6 20 22 12 C31 8 42 11 50 20 C58 11 69 8 78 12 C94 20 94 40 82 52 Z"/>
+                    </clipPath>
+                </defs>
+                <g class="heart-parts">
+                    <!-- Левая часть сердца -->
+                    <path class="heart-part part-left" pathLength="100" d="M50 84 L18 52 C6 40 6 20 22 12 C31 8 42 11 50 20" stroke-dasharray="100" stroke-dashoffset="100"/>
+                    <!-- Правая часть сердца -->
+                    <path class="heart-part part-right" pathLength="100" d="M50 20 C58 11 69 8 78 12 C94 20 94 40 82 52 L50 84" stroke-dasharray="100" stroke-dashoffset="100"/>
+                </g>
+                <foreignObject class="text-fo" x="8" y="22" width="84" height="56" clip-path="url(#clip-heart)">
+                    <div xmlns="http://www.w3.org/1999/xhtml" class="heart-text">
+                        <div class="hb" aria-label="Happy Birthday" role="text">
+                            <span>H</span><span>A</span><span>P</span><span>P</span><span>Y</span>
+                            <span class="break"></span>
+                            <span>B</span><span>I</span><span>R</span><span>T</span><span>H</span><span>D</span><span>A</span><span>Y</span>
+                        </div>
+                        <div class="nm" aria-label="lisa" role="text">
+                            <span>l</span><span>i</span><span>s</span><span>a</span>
+                        </div>
+                    </div>
+                </foreignObject>
+            </svg>
+        </div>
+        <div class="click-counter">Кликов: <span id="clicks">0</span>/10</div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

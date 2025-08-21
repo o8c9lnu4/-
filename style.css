@@ -1,0 +1,235 @@
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+:root {
+	--bg: #0e0e10;
+	--fg: #ffffff;
+	--muted: #cfcfcf;
+}
+
+html, body {
+	height: 100%;
+	background: var(--bg);
+	color: var(--fg);
+	font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+}
+
+.stage {
+	display: grid;
+	place-items: center;
+	min-height: 100dvh;
+	padding: 24px;
+	cursor: pointer;
+	position: relative;
+}
+
+.heart-wrap {
+	width: min(68vmin, 420px);
+	aspect-ratio: 1;
+	display: grid;
+	place-items: center;
+	filter: drop-shadow(0 12px 28px rgba(255,255,255,0.08));
+	position: relative;
+}
+
+.heart {
+	width: 100%;
+	height: auto;
+	position: relative;
+}
+
+/* Части сердца */
+.heart-part {
+	fill: none;
+	stroke: var(--fg);
+	stroke-width: 2.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	filter: drop-shadow(0 0 0 rgba(255,255,255,0));
+	transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+	transform: rotate(45deg);
+	transform-origin: center;
+}
+
+/* Анимации для каждой части */
+.part-left.animate {
+	stroke-dashoffset: 0;
+	filter: drop-shadow(0 4px 12px rgba(255,255,255,0.12));
+}
+
+.part-right.animate {
+	stroke-dashoffset: 0;
+	filter: drop-shadow(0 4px 12px rgba(255,255,255,0.12));
+}
+
+/* Счетчик кликов */
+.click-counter {
+	position: absolute;
+	bottom: 20px;
+	left: 50%;
+	transform: translateX(-50%);
+	font-size: 14px;
+	color: var(--muted);
+	font-weight: 500;
+	letter-spacing: 0.5px;
+	opacity: 0.8;
+}
+
+/* Контейнер текста внутри сердца */
+.text-fo { overflow: visible; }
+.heart-text {
+	width: 95%;
+	height: 85%;
+	display: grid;
+	place-items: center;
+	padding: 3% 6%;
+	transform: rotate(45deg) translateX(3%);
+}
+
+/* HAPPY BIRTHDAY — компактнее */
+.hb {
+	font-family: "DM Sans", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.1em;
+	font-size: clamp(5px, 2.6vmin, 11px);
+	line-height: 1.1;
+	text-transform: uppercase;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.15em;
+	justify-content: center;
+	align-items: center;
+	filter: drop-shadow(0 1px 0 rgba(255,255,255,0.12));
+	transform: translateY(-2%);
+	text-align: center;
+	max-width: 100%;
+	opacity: 0;
+	transition: opacity 0.8s ease-out;
+}
+.hb.show {
+	opacity: 1;
+}
+
+.hb .break { flex-basis: 100%; width: 0; height: 0; }
+.hb span {
+	opacity: 0;
+	transform: translateY(8px);
+	animation: none;
+}
+.hb.show span:nth-child(1) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.2s; }
+.hb.show span:nth-child(2) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.3s; }
+.hb.show span:nth-child(3) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.4s; }
+.hb.show span:nth-child(4) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.5s; }
+.hb.show span:nth-child(5) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.6s; }
+.hb.show span:nth-child(7) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.8s; }
+.hb.show span:nth-child(8) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 0.9s; }
+.hb.show span:nth-child(9) { animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.0s; }
+.hb.show span:nth-child(10){ animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.1s; }
+.hb.show span:nth-child(11){ animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.2s; }
+.hb.show span:nth-child(12){ animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.3s; }
+.hb.show span:nth-child(13){ animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.4s; }
+.hb.show span:nth-child(14){ animation: letterUp 0.6s cubic-bezier(.2,.8,.2,1) forwards 1.5s; }
+
+/* Имя — компактнее */
+.nm {
+	font-family: "Great Vibes", cursive;
+	font-size: clamp(16px, 8.5vmin, 46px);
+	line-height: 1;
+	color: var(--fg);
+	text-shadow: 0 4px 18px rgba(255,255,255,0.12);
+	margin-top: 2px;
+	letter-spacing: 0.02em;
+	display: inline-flex;
+	gap: 0.04em;
+	opacity: 0;
+	transition: opacity 0.8s ease-out;
+}
+
+.nm.show {
+	opacity: 1;
+}
+
+.nm span {
+	display: inline-block;
+	opacity: 0;
+	transform: translateY(12px) scale(0.98);
+	animation: none;
+}
+
+/* Красивая анимация для Lisa на 11-й клик */
+.nm.final span:nth-child(1) { 
+	animation: lisaFinal 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.1s; 
+}
+.nm.final span:nth-child(2) { 
+	animation: lisaFinal 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.3s; 
+}
+.nm.final span:nth-child(3) { 
+	animation: lisaFinal 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.5s; 
+}
+.nm.final span:nth-child(4) { 
+	animation: lisaFinal 1.2s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards 0.7s; 
+}
+
+@keyframes letterUp {
+	0% { opacity: 0; transform: translateY(8px); }
+	100% { opacity: 0.9; transform: translateY(0); }
+}
+
+@keyframes namePop {
+	0% { opacity: 0; transform: translateY(12px) scale(0.98); }
+	60% { opacity: 1; transform: translateY(-2px) scale(1.02); }
+	100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes lisaFinal {
+	0% { 
+		opacity: 0; 
+		transform: translateY(20px) scale(0.5) rotate(-15deg); 
+		color: var(--fg);
+	}
+	25% { 
+		opacity: 1; 
+		transform: translateY(-8px) scale(1.3) rotate(5deg); 
+		color: #ff69b4;
+	}
+	50% { 
+		opacity: 1; 
+		transform: translateY(-4px) scale(1.2) rotate(-3deg); 
+		color: #ff1493;
+	}
+	75% { 
+		opacity: 1; 
+		transform: translateY(-2px) scale(1.1) rotate(2deg); 
+		color: #ff69b4;
+	}
+	100% { 
+		opacity: 1; 
+		transform: translateY(0) scale(1) rotate(0deg); 
+		color: #ff69b4;
+	}
+}
+
+.heart::after {
+	content: "";
+	position: absolute;
+	display: block;
+	inset: 0;
+	border-radius: 50%;
+	pointer-events: none;
+	background: radial-gradient(120% 120% at 30% 30%, rgba(255,255,255,0.06), transparent 50%);
+}
+
+/* Адаптив */
+@media (max-width: 380px) {
+	.hb { font-size: clamp(5px, 2.4vmin, 10px); letter-spacing: 0.08em; }
+	.nm { font-size: clamp(14px, 8vmin, 40px); }
+	.click-counter { font-size: 12px; bottom: 16px; }
+}
+
+@media (max-width: 480px) {
+	.stage { padding: 16px; }
+	.heart-wrap { width: min(78vmin, 380px); }
+}
